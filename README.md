@@ -4,11 +4,11 @@ This project uses the original Relay export for the UI. Offers, trade rooms, mes
 
 ## Run locally
 
-Use Node.js 22.18 or later and pnpm.
+Use Node.js 22.18 or later and npm.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build && pnpm start
+npm ci
+npm run build && npm start
 ```
 
 Open http://127.0.0.1:4220. The server binds to localhost. Set `PORT` to change the port and `RELAY_DB` to change the SQLite file, which defaults to `relay.sqlite` in this folder. Back up the database using SQLite's backup facilities while the server is running.

@@ -4,13 +4,13 @@
   "version": "0.4.0",
   "type": "module",
   "scripts": {
-    "dev": "pnpm build && pnpm start",
+    "dev": "npm run build && npm start",
     "build": "vite build",
-    "preview": "pnpm start",
+    "preview": "npm start",
     "format": "oxfmt",
     "start": "node --experimental-strip-types server/main.ts",
     "typecheck": "tsc --noEmit",
-    "package:release": "pnpm typecheck && pnpm build && python3 scripts/package_release.py"
+    "package:release": "npm run typecheck && npm run build && python3 scripts/package_release.py"
   },
   "dependencies": {
     "react": "^19.0.0",
