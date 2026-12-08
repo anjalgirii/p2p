@@ -1,0 +1,10 @@
+.git
+.figma
+.DS_Store
+.env*
+node_modules
+dist
+releases
+work
+**/*.sqlite
+**/*.sqlite-*

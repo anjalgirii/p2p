@@ -44,3 +44,25 @@ Use `RELAY_BIND_HOST=0.0.0.0` when a hosting platform routes traffic directly
 to the app in a container. Point the router at `PORT`. Keep `RELAY_DB` on a
 writable persistent volume. The CodeCanyon installer also needs the author's
 `RELAY_ENVATO_VERIFIER_URL`. Set the marketplace name and wordmark in the wizard.
+
+## Run with Docker Compose
+
+From the application directory, copy `.env.example` to `.env`. For a public
+deployment, set `RELAY_PUBLIC_URL=https://demo.yourdomain.com` and point
+aaPanel's HTTPS reverse proxy at `http://127.0.0.1:4220`. Set
+`RELAY_HOST_PORT=4221` and update the proxy target if port 4220 is occupied.
+For local access on a custom port, set `RELAY_PUBLIC_URL` to the matching
+localhost URL. For the CodeCanyon edition, set the author-supplied
+`RELAY_ENVATO_VERIFIER_URL` before setup.
+
+```sh
+docker compose up -d --build
+docker compose ps
+docker compose logs relay
+```
+
+Open the private setup link printed in the logs. The container runs as a
+non-root user and stores SQLite in the named `relay-data` volume. The port
+is published only on the server's loopback interface for the reverse proxy.
+Use `docker compose down` to stop it while retaining the database. The
+`-v` option deletes the database volume.

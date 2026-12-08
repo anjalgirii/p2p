@@ -14,7 +14,8 @@ with ZipFile(temporary, 'w', ZIP_DEFLATED) as archive:
             if file.is_file() and not any(part.startswith('.') for part in file.relative_to(root).parts):
                 archive.write(file, 'application/' + file.relative_to(root).as_posix())
     for name in ('package.json', 'package-lock.json', 'tsconfig.json', 'vite.config.ts', 'index.html',
-                 'README.md', 'LICENSE.txt', 'envato-edition', 'public/favicon.png', 'scripts/package_release.py',
+                 'README.md', 'LICENSE.txt', 'envato-edition', 'Dockerfile', 'compose.yaml',
+                 '.dockerignore', '.env.example', 'public/favicon.png', 'scripts/package_release.py',
                  'documentation/index.html'):
         archive.write(root / name, 'application/' + name)
     archive.write(root / 'documentation/index.html', 'documentation/index.html')

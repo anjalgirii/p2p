@@ -1,0 +1,21 @@
+services:
+  relay:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RELAY_HOST_PORT:-4220}:4220"
+    environment:
+      RELAY_PUBLIC_URL: "${RELAY_PUBLIC_URL:-http://127.0.0.1:${RELAY_HOST_PORT:-4220}}"
+      RELAY_SECURE_COOKIE: "${RELAY_SECURE_COOKIE:-}"
+      RELAY_ENVATO_VERIFIER_URL: "${RELAY_ENVATO_VERIFIER_URL:-}"
+    volumes:
+      - relay-data:/var/lib/relay
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4220/api/setup').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  relay-data:
