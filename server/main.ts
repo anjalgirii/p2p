@@ -1,3 +1,4 @@
+import { allowsOrigin, config } from "./config.ts";
 import { verifyPurchase } from "./purchase.ts";
 import { metrics } from "./metrics.ts";
 import { accounts, Rejection, type Viewer } from "./accounts.ts";
@@ -821,7 +822,7 @@ createServer(async (req, res) => {
       }
       requireValue(req.method === "POST", "Method not allowed.", 405);
       requireValue(
-        !req.headers.origin || new URL(req.headers.origin).host === req.headers.host,
+        allowsOrigin(req.headers.origin, req.headers.host),
         "Wrong request origin.",
         403,
       );
@@ -875,8 +876,9 @@ createServer(async (req, res) => {
       send(res, 500, { error: "Marketplace request failed." });
     }
   }
-}).listen(Number(process.env.PORT ?? 4220), "127.0.0.1", () => {
-  const origin = "http://127.0.0.1:" + (process.env.PORT ?? 4220);
+}).listen(config.port, config.bindHost, () => {
+  const origin = config.publicOrigin ?? "http://127.0.0.1:" + config.port;
   console.log("Marketplace: " + origin);
+  console.log(`Listening on ${config.bindHost}:${config.port}`);
   if (setupKey) console.log("Private setup link: " + origin + "/#install=" + setupKey);
 });

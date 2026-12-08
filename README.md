@@ -28,3 +28,19 @@ Sample offers have an automated demo counterparty you can advance through the UI
 The operations panel includes date-range volume and completion analytics, dispute review with a recorded reason, role management, account suspension and reactivation, offer moderation, a new-trade pause switch, and CSV exports for trades, accounts, offers, and the audit log. Suspending an account revokes its active sessions and pauses its offers. Reactivation intentionally leaves offers paused for staff review. Pausing new trades does not interrupt open trades. Staff actions are recorded in the audit log.
 
 This is a self-hosted demo script, not a custody or payment processing service. It does not provide production escrow, KYC, fiat rails, or a multi-instance database; deploy those only after replacing the simulated ledger and adding the necessary operational and compliance controls.
+
+## Configure the port
+
+Copy `.env.example` to `.env` in the application directory and set `PORT`. Run `npm start`. A `PORT` supplied by the hosting panel takes precedence. The default is `4220` on loopback.
+
+## Hosting configuration
+
+Set `RELAY_PUBLIC_URL` to the exact external origin, for example
+`https://demo.example.com`. Open the private setup link printed after startup
+on that origin. HTTPS public URLs enable Secure login cookies by default.
+
+Use `RELAY_BIND_HOST=127.0.0.1` behind a reverse proxy running on the same server.
+Use `RELAY_BIND_HOST=0.0.0.0` when a hosting platform routes traffic directly
+to the app in a container. Point the router at `PORT`. Keep `RELAY_DB` on a
+writable persistent volume. The CodeCanyon installer also needs the author's
+`RELAY_ENVATO_VERIFIER_URL`. Set the marketplace name and wordmark in the wizard.

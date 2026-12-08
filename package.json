@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "npm start",
     "format": "oxfmt",
-    "start": "node --experimental-strip-types server/main.ts",
+    "start": "node --env-file-if-exists=.env --experimental-strip-types server/main.ts",
     "typecheck": "tsc --noEmit",
     "package:release": "npm run typecheck && npm run build && python3 scripts/package_release.py"
   },

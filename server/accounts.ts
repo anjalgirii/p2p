@@ -1,3 +1,4 @@
+import { config } from "./config.ts";
 import {
   createHash,
   randomBytes,
@@ -29,7 +30,7 @@ const cookie = (req: IncomingMessage, name: string) =>
     ?.slice(name.length + 1) ?? "";
 const attributes =
   "; Path=/; HttpOnly; SameSite=Strict" +
-  (process.env.RELAY_SECURE_COOKIE === "1" ? "; Secure" : "");
+  (config.secureCookie ? "; Secure" : "");
 export function accounts(db: DatabaseSync, allowBootstrap = true) {
   db.exec(`CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,role TEXT NOT NULL,salt TEXT NOT NULL,digest TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS logins(token TEXT PRIMARY KEY,account TEXT NOT NULL,expires INTEGER NOT NULL);
