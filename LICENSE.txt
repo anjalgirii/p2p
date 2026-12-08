@@ -1,0 +1,8 @@
+Relay Marketplace — Envato Market license notice
+
+For copies purchased through CodeCanyon, the Envato Market license selected
+at purchase governs use of the item. Consult your purchase record and the
+official license terms at https://codecanyon.net/licenses/standard.
+
+Third-party components remain subject to their respective license terms.
+See the third-party-notices directory for bundled notices.
